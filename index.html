@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game - Play Chess Online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>♟️ Chess Game</h1>
+            <p class="subtitle">Play chess like a grandmaster</p>
+        </header>
+
+        <div class="game-container">
+            <!-- Left Panel: Captured Pieces -->
+            <div class="side-panel left-panel">
+                <div class="captured-pieces">
+                    <h3>Captured by White</h3>
+                    <div id="captured-black" class="captured-display"></div>
+                </div>
+            </div>
+
+            <!-- Center: Chessboard -->
+            <div class="board-container">
+                <div class="player-info player-black">
+                    <div class="player-name">Black</div>
+                    <div class="player-time">∞</div>
+                </div>
+
+                <div id="chessboard" class="chessboard"></div>
+
+                <div class="player-info player-white active">
+                    <div class="player-name">White</div>
+                    <div class="player-time">∞</div>
+                </div>
+
+                <div class="game-status">
+                    <div id="turn-indicator" class="turn-indicator">White's turn</div>
+                    <div id="game-message" class="game-message"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Move History & Controls -->
+            <div class="side-panel right-panel">
+                <div class="controls">
+                    <button id="new-game" class="btn btn-primary">New Game</button>
+                    <button id="undo-move" class="btn btn-secondary">Undo</button>
+                    <button id="flip-board" class="btn btn-secondary">Flip Board</button>
+                </div>
+
+                <div class="move-history">
+                    <h3>Move History</h3>
+                    <div id="moves-list" class="moves-list"></div>
+                </div>
+
+                <div class="captured-pieces">
+                    <h3>Captured by Black</h3>
+                    <div id="captured-white" class="captured-display"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ♥ for chess lovers</p>
+        </footer>
+    </div>
+
+    <script src="chess.js"></script>
+</body>
+</html>

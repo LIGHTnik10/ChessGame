@@ -1,0 +1,367 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.game-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.board-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.player-info.active {
+    background: #e8f5e9;
+    border-color: #4caf50;
+}
+
+.player-black.active {
+    background: #e3f2fd;
+    border-color: #2196f3;
+}
+
+.player-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.player-time {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 70px);
+    grid-template-rows: repeat(8, 70px);
+    border: 3px solid #333;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin: 0 auto;
+}
+
+.square {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.square.light {
+    background-color: #f0d9b5;
+}
+
+.square.dark {
+    background-color: #b58863;
+}
+
+.square:hover {
+    filter: brightness(0.9);
+}
+
+.square.selected {
+    background-color: #baca44 !important;
+    box-shadow: inset 0 0 0 3px #829744;
+}
+
+.square.valid-move {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.2) 25%, transparent 25%);
+    background-position: center;
+    background-size: 100% 100%;
+}
+
+.square.valid-move.has-piece::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid rgba(255,0,0,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.square.last-move {
+    background-color: rgba(186, 202, 68, 0.6) !important;
+}
+
+.square.in-check {
+    background: radial-gradient(circle, rgba(255,0,0,0.5) 0%, rgba(255,0,0,0.2) 50%, transparent 100%);
+}
+
+.piece {
+    transition: transform 0.1s ease;
+}
+
+.square:active .piece {
+    transform: scale(1.1);
+}
+
+.game-status {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.turn-indicator {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.game-message {
+    font-size: 1rem;
+    color: #666;
+    min-height: 24px;
+    padding: 5px;
+}
+
+.game-message.check {
+    color: #f44336;
+    font-weight: 600;
+}
+
+.game-message.checkmate {
+    color: #d32f2f;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.side-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    width: 250px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background: #2196f3;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #1976d2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.move-history h3,
+.captured-pieces h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #333;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.moves-list {
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.move-entry {
+    padding: 5px;
+    margin: 2px 0;
+    border-radius: 4px;
+    display: flex;
+    gap: 10px;
+}
+
+.move-entry:hover {
+    background: #e0e0e0;
+}
+
+.move-number {
+    font-weight: 600;
+    color: #666;
+    min-width: 30px;
+}
+
+.move-text {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+}
+
+.captured-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 60px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 6px;
+}
+
+.captured-piece {
+    font-size: 1.8rem;
+    opacity: 0.7;
+}
+
+footer {
+    text-align: center;
+    color: white;
+    margin-top: 30px;
+    opacity: 0.9;
+}
+
+/* Scrollbar styling */
+.moves-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.moves-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.moves-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.moves-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .game-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .side-panel {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .left-panel {
+        order: 3;
+    }
+
+    .board-container {
+        order: 1;
+    }
+
+    .right-panel {
+        order: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .chessboard {
+        grid-template-columns: repeat(8, 45px);
+        grid-template-rows: repeat(8, 45px);
+    }
+
+    .square {
+        width: 45px;
+        height: 45px;
+        font-size: 2rem;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+}
