@@ -3,70 +3,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chess Game - Play Chess Online</title>
+    <title>Persona AI - Chat with AI Personalities</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>♟️ Chess Game</h1>
-            <p class="subtitle">Play chess like a grandmaster</p>
-        </header>
+    <div class="app-container">
+        <!-- Left Sidebar - Personas List -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-users"></i>
+                <h2>Personas</h2>
+            </div>
 
-        <div class="game-container">
-            <!-- Left Panel: Captured Pieces -->
-            <div class="side-panel left-panel">
-                <div class="captured-pieces">
-                    <h3>Captured by White</h3>
-                    <div id="captured-black" class="captured-display"></div>
+            <div class="personas-list" id="personas-list">
+                <!-- Personas will be rendered here -->
+            </div>
+
+            <button class="create-persona-btn" id="create-persona-btn">
+                <i class="fas fa-plus"></i>
+                <span>Create Persona</span>
+            </button>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item" id="memory-bank-btn">
+                    <i class="fas fa-brain"></i>
+                    <span>Memory Bank</span>
+                </a>
+                <a href="#" class="nav-item" id="settings-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" id="account-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Center Panel - Persona Details -->
+        <main class="center-panel">
+            <div class="persona-display" id="persona-display">
+                <div class="persona-avatar-large" id="persona-avatar-large">
+                    <span id="avatar-initials">AI</span>
+                </div>
+                <h1 class="persona-name-large" id="persona-name-large">Select a Persona</h1>
+                <p class="persona-role-large" id="persona-role-large">Choose from the sidebar to start chatting</p>
+            </div>
+
+            <div class="quick-actions" id="quick-actions">
+                <button class="quick-action-btn" data-action="introduce">
+                    <i class="fas fa-hand-wave"></i>
+                    Say Hello
+                </button>
+                <button class="quick-action-btn" data-action="help">
+                    <i class="fas fa-question-circle"></i>
+                    Ask for Help
+                </button>
+                <button class="quick-action-btn" data-action="advice">
+                    <i class="fas fa-lightbulb"></i>
+                    Get Advice
+                </button>
+            </div>
+        </main>
+
+        <!-- Right Panel - Chat Interface -->
+        <section class="chat-panel">
+            <header class="chat-header">
+                <div class="chat-persona-info">
+                    <div class="chat-avatar" id="chat-avatar">
+                        <span id="chat-avatar-initials">AI</span>
+                    </div>
+                    <div class="chat-persona-details">
+                        <h3 id="chat-persona-name">No Persona Selected</h3>
+                        <span class="status-indicator" id="status-indicator">
+                            <span class="status-dot"></span>
+                            <span>Online</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="icon-btn" id="chat-history-btn" title="Chat History">
+                        <i class="fas fa-clock"></i>
+                    </button>
+                    <button class="icon-btn" id="clear-chat-btn" title="Clear Chat">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="empty-chat" id="empty-chat">
+                    <i class="fas fa-comments"></i>
+                    <p>Select a persona to start chatting</p>
                 </div>
             </div>
 
-            <!-- Center: Chessboard -->
-            <div class="board-container">
-                <div class="player-info player-black">
-                    <div class="player-name">Black</div>
-                    <div class="player-time">∞</div>
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </div>
-
-                <div id="chessboard" class="chessboard"></div>
-
-                <div class="player-info player-white active">
-                    <div class="player-name">White</div>
-                    <div class="player-time">∞</div>
-                </div>
-
-                <div class="game-status">
-                    <div id="turn-indicator" class="turn-indicator">White's turn</div>
-                    <div id="game-message" class="game-message"></div>
-                </div>
+                <span class="typing-text">is typing...</span>
             </div>
 
-            <!-- Right Panel: Move History & Controls -->
-            <div class="side-panel right-panel">
-                <div class="controls">
-                    <button id="new-game" class="btn btn-primary">New Game</button>
-                    <button id="undo-move" class="btn btn-secondary">Undo</button>
-                    <button id="flip-board" class="btn btn-secondary">Flip Board</button>
+            <footer class="chat-input-area">
+                <button class="input-action-btn" id="suggestions-btn" title="Quick Suggestions">
+                    <i class="fas fa-bolt"></i>
+                </button>
+                <button class="input-action-btn" id="attach-btn" title="Attach File">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <div class="input-wrapper">
+                    <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
                 </div>
+                <button class="input-action-btn" id="voice-btn" title="Voice Input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="send-btn" id="send-btn" title="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </footer>
 
-                <div class="move-history">
-                    <h3>Move History</h3>
-                    <div id="moves-list" class="moves-list"></div>
+            <div class="chat-footer-info">
+                <span>Persona AI</span>
+                <span class="separator">•</span>
+                <span id="model-indicator">Smart Mode</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- Create/Edit Persona Modal -->
+    <div class="modal" id="persona-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Create New Persona</h2>
+                <button class="close-modal" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="persona-form">
+                <div class="form-group">
+                    <label for="persona-name-input">Name</label>
+                    <input type="text" id="persona-name-input" placeholder="Enter persona name" required>
                 </div>
+                <div class="form-group">
+                    <label for="persona-role-input">Role / Description</label>
+                    <input type="text" id="persona-role-input" placeholder="e.g., Career Mentor, Best Friend" required>
+                </div>
+                <div class="form-group">
+                    <label for="persona-personality-input">Personality Traits</label>
+                    <textarea id="persona-personality-input" placeholder="Describe how this persona should behave, their tone, and characteristics..." rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Avatar Color</label>
+                    <div class="color-picker" id="color-picker">
+                        <div class="color-option selected" data-color="#6366f1" style="background: #6366f1;"></div>
+                        <div class="color-option" data-color="#8b5cf6" style="background: #8b5cf6;"></div>
+                        <div class="color-option" data-color="#ec4899" style="background: #ec4899;"></div>
+                        <div class="color-option" data-color="#14b8a6" style="background: #14b8a6;"></div>
+                        <div class="color-option" data-color="#f59e0b" style="background: #f59e0b;"></div>
+                        <div class="color-option" data-color="#ef4444" style="background: #ef4444;"></div>
+                        <div class="color-option" data-color="#22c55e" style="background: #22c55e;"></div>
+                        <div class="color-option" data-color="#3b82f6" style="background: #3b82f6;"></div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-persona">Save Persona</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-                <div class="captured-pieces">
-                    <h3>Captured by Black</h3>
-                    <div id="captured-white" class="captured-display"></div>
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-modal" id="close-settings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="settings-content">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Dark Mode</h4>
+                        <p>Use dark theme throughout the app</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="dark-mode-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Sound Effects</h4>
+                        <p>Play sounds for messages</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Response Speed</h4>
+                        <p>How fast AI responds</p>
+                    </div>
+                    <select id="response-speed" class="setting-select">
+                        <option value="fast">Fast</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="slow">Slow (Realistic)</option>
+                    </select>
+                </div>
+                <div class="setting-item danger">
+                    <div class="setting-info">
+                        <h4>Clear All Data</h4>
+                        <p>Delete all personas and chat history</p>
+                    </div>
+                    <button class="btn btn-danger" id="clear-all-data">Clear Data</button>
                 </div>
             </div>
         </div>
-
-        <footer>
-            <p>Made with ♥ for chess lovers</p>
-        </footer>
     </div>
 
-    <script src="chess.js"></script>
+    <!-- Memory Bank Modal -->
+    <div class="modal" id="memory-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2><i class="fas fa-brain"></i> Memory Bank</h2>
+                <button class="close-modal" id="close-memory">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="memory-content" id="memory-content">
+                <p class="memory-description">Memories help your personas remember important details about you across conversations.</p>
+                <div class="memories-list" id="memories-list">
+                    <!-- Memories will be rendered here -->
+                </div>
+                <div class="add-memory">
+                    <input type="text" id="new-memory-input" placeholder="Add a new memory (e.g., 'My name is John')">
+                    <button class="btn btn-primary" id="add-memory-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>

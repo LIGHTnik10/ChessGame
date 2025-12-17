@@ -1,134 +1,122 @@
-# ♟️ Chess Game - Chess.com Clone
+# Persona AI - Chat with AI Personalities
 
-A fully functional chess game built with vanilla JavaScript, HTML, and CSS. Play chess in your browser with a beautiful, modern interface inspired by Chess.com.
+A modern, sleek AI persona chat application with a beautiful dark theme interface. Create and chat with different AI personalities tailored to your needs.
 
 ## Features
 
-### Core Chess Mechanics
-- ✅ Complete chess rules implementation
-- ✅ All piece movements (Pawn, Rook, Knight, Bishop, Queen, King)
-- ✅ Check and checkmate detection
-- ✅ Stalemate detection
-- ✅ Move validation (prevents illegal moves)
+### Core Features
+- **Multiple AI Personas** - Pre-built personas including Best Friend, Career Mentor, Emotional Support, and Life Coach
+- **Create Custom Personas** - Build your own AI personalities with custom names, roles, and traits
+- **Real-time Chat** - Smooth chat interface with typing indicators and message animations
+- **Memory Bank** - Save important details that personas can remember across conversations
+- **Persistent Storage** - All data saved locally in your browser
 
-### Special Moves
-- ✅ **Castling** (King-side and Queen-side)
-- ✅ **En Passant** capture
-- ✅ **Pawn Promotion** (automatic queen promotion)
+### UI/UX Features
+- **Dark Theme** - Beautiful dark mode interface optimized for comfortable viewing
+- **Responsive Design** - Works on desktop, tablet, and mobile devices
+- **Smooth Animations** - Message slides, typing indicators, and modal transitions
+- **Toast Notifications** - Non-intrusive feedback for actions
 
-### User Interface
-- 🎨 Beautiful, responsive design
-- 📱 Mobile-friendly layout
-- 🔄 Board flip functionality
-- 📝 Move history with algebraic notation
-- 👑 Captured pieces display
-- 💡 Visual move indicators
-- ⚡ Highlight last move
-- 🎯 Valid move highlighting
-- ⚠️ Check indicator
+### Personas Included
+1. **Kai** (Best Friend) - Friendly, supportive, casual conversations
+2. **Athena** (Career Mentor) - Professional guidance and career advice
+3. **Seraphina** (Emotional Support) - Empathetic listening and emotional help
+4. **Sage** (Life Coach) - Goal-setting and personal development
 
-### Game Controls
-- 🆕 New Game button
-- ↩️ Undo move functionality
-- 🔄 Flip board view
-- 📊 Real-time game status
+## Getting Started
 
-## How to Play
+### Option 1: Open Directly
+Simply open `index.html` in any modern web browser.
 
-1. **Open the game**: Simply open `index.html` in your web browser
-2. **Make a move**:
-   - Click on a piece to select it
-   - Valid moves will be highlighted
-   - Click on a highlighted square to move
-3. **Special moves**:
-   - **Castle**: Move your king two squares toward a rook to castle
-   - **En Passant**: Capture an opponent's pawn that just moved two squares
-   - **Promotion**: Pawns automatically promote to queens when reaching the end
-4. **Game controls**:
-   - Click "New Game" to start fresh
-   - Click "Undo" to take back your last move
-   - Click "Flip Board" to change perspective
+### Option 2: Using a Local Server
+```bash
+# Using Python 3
+python -m http.server 8000
+
+# Using Node.js (with http-server installed)
+npx http-server
+```
+
+Then navigate to `http://localhost:8000`
+
+## Usage
+
+1. **Select a Persona** - Click on any persona in the left sidebar to start chatting
+2. **Send Messages** - Type in the message box and press Enter or click send
+3. **Create Persona** - Click "+ Create Persona" to add your own AI personality
+4. **Edit Persona** - Hover over a persona and click the edit icon
+5. **Clear Chat** - Use the trash icon in the chat header to clear conversation
+6. **Add Memories** - Click "Memory Bank" to add facts personas should remember
+7. **Adjust Settings** - Configure sound, response speed, and more
+
+## Quick Actions
+- **Say Hello** - Start with a greeting
+- **Ask for Help** - Request assistance
+- **Get Advice** - Ask for guidance
+
+## Keyboard Shortcuts
+- `Enter` - Send message
+- `Escape` - Close modals
 
 ## Technical Details
 
-### Files Structure
+### Built With
+- HTML5
+- CSS3 (CSS Variables, Flexbox, Grid)
+- Vanilla JavaScript (ES6+)
+- Font Awesome Icons
+
+### File Structure
 ```
-ChessGame/
+PersonaAI/
 ├── index.html      # Main HTML structure
-├── styles.css      # All styling and animations
-├── chess.js        # Complete chess game logic
-└── README.md       # This file
+├── styles.css      # Dark theme styling
+├── app.js          # Application logic
+└── README.md       # Documentation
 ```
 
-### Game Logic Highlights
+### Browser Support
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
 
-**Board Representation**
-- 8x8 2D array representing the chessboard
-- Each square can contain a piece object with type, color, and move status
+### Data Storage
+All data is stored in browser's localStorage:
+- `personaAI_personas` - Persona configurations
+- `personaAI_messages` - Chat histories
+- `personaAI_memories` - Memory bank entries
+- `personaAI_settings` - User preferences
 
-**Move Validation**
-- Validates all piece movements according to chess rules
-- Prevents moves that would leave the king in check
-- Handles special move conditions (castling rights, en passant timing)
+## Customization
 
-**Check Detection**
-- Scans all opponent pieces to detect attacks on the king
-- Validates that moves don't result in self-check
+### Adding New Response Templates
+Edit the `responseTemplates` object in `app.js` to add new response patterns for different persona roles.
 
-**Game State Management**
-- Tracks current player turn
-- Maintains move history for undo functionality
-- Monitors castling rights and en passant opportunities
-- Detects checkmate and stalemate conditions
+### Changing Theme Colors
+Modify the CSS variables in `:root` selector in `styles.css`:
+```css
+--accent-primary: #6366f1;
+--bg-primary: #0a0f1a;
+/* etc... */
+```
 
-## Chess Rules Implemented
+## Screenshots
 
-### Piece Movements
-- **Pawn**: Moves forward one square (two on first move), captures diagonally
-- **Rook**: Moves horizontally or vertically any number of squares
-- **Knight**: Moves in L-shape (2+1 squares), can jump over pieces
-- **Bishop**: Moves diagonally any number of squares
-- **Queen**: Combines rook and bishop movements
-- **King**: Moves one square in any direction
-
-### Special Rules
-- **Check**: King under attack must be protected or moved
-- **Checkmate**: King in check with no legal moves - game over
-- **Stalemate**: No legal moves available but not in check - draw
-- **Castling**: King and rook special move (requires neither piece has moved)
-- **En Passant**: Special pawn capture of opponent's pawn that just moved two squares
-- **Promotion**: Pawn reaching opposite end becomes queen
-
-## Browser Compatibility
-
-Works in all modern browsers:
-- ✅ Chrome/Edge (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ✅ Opera (latest)
-
-## Future Enhancements
-
-Potential features to add:
-- [ ] Timer/Clock functionality
-- [ ] Player names customization
-- [ ] Move notation export (PGN format)
-- [ ] AI opponent
-- [ ] Online multiplayer
-- [ ] Opening book/database
-- [ ] Game analysis
-- [ ] Custom piece promotion choice
-- [ ] Sound effects
-- [ ] Themes and board customization
+The application features:
+- Left sidebar with persona list
+- Center panel showing selected persona details
+- Right chat panel with message history
+- Modals for creating/editing personas, settings, and memory bank
 
 ## License
 
-Free to use and modify for personal and educational purposes.
+MIT License - Feel free to use and modify as needed.
 
-## Credits
+## Acknowledgments
 
-Created with ♥ for chess enthusiasts everywhere.
+Inspired by modern AI chat interfaces and persona-based conversation systems.
 
 ---
 
-**Enjoy your game! ♟️**
+**Enjoy chatting with your AI personas!**
